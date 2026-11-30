@@ -379,7 +379,7 @@ ${[...motTests].sort((a,b)=>String(motDate(b)).localeCompare(String(motDate(a)))
 <div class="report-extra" style="padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px">
 <h4>${i===0?'Latest test':'Previous test'} — ${escapeHtml(String(t.testResult||t.result||'Result not supplied').toUpperCase())}</h4>
 <p><strong>Test date:</strong> ${escapeHtml(String(motDate(t)))}</p>
-<p><strong>Expiry date:</strong> ${escapeHtml(String(t.expiryDate||'Not supplied'))}</p>
+<p><strong>Expiry date:</strong> ${escapeHtml(t.expiryDate?(()=>{const d=new Date(t.expiryDate);return isNaN(d.getTime())?String(t.expiryDate):d.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'});})():'Not supplied')}</p>
 <p><strong>Mileage:</strong> ${escapeHtml(String(t.odometerValue??t.mileage??'Not supplied'))} ${escapeHtml(String(t.odometerUnit||''))}</p>
 ${(Array.isArray(t.defects)?t.defects:[]).length
 ?`<strong>Advisories / defects</strong><ul>${t.defects.map(x=>`<li>${escapeHtml(String(x.text||x.description||x.type||'Defect recorded'))}</li>`).join('')}</ul>`
