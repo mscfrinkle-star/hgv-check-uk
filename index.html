@@ -428,7 +428,15 @@ return `<div class="report">
 <div class="report-details">${fields.map(x=>reportField(x[0],safeValue(x[1]))).join('')||'<div class="muted">No technical details supplied.</div>'}</div>
 </div>
 <div class="report-section"><h3>MOT / annual test history</h3>${motHtml}</div>
-<div class="report-section"><h3>VTG plating certificate</h3><div class="report-note warn">${escapeHtml(plating)}</div></div>
+<div class="report-section">
+<h3>VTG plating certificate</h3>
+<div class="report-note warn">${escapeHtml(plating)}</div>
+<p>
+<a href="https://www.check-mot.service.gov.uk/" target="_blank" rel="noopener noreferrer" class="button">
+View / Download VTG Plating Certificate
+</a>
+</p>
+</div>
 ${Object.keys(extra).length?`<details class="report-extra"><summary>Other DVLA information</summary><pre>${escapeHtml(JSON.stringify(extra,null,2))}</pre></details>`:''}
 </div>`;
 }
