@@ -424,22 +424,20 @@ return `<div class="report">
 <div class="report-stat"><small>DVLA MOT status</small><strong>${escapeHtml(motStatus)}</strong><span>DVSA history shown separately</span></div>
 </div>
 <div class="report-section">
+<h3>Vehicle details</h3>
+<div class="report-details">${fields.map(x=>reportField(x[0],safeValue(x[1]))).join('')||'<div class="muted">No technical details supplied.</div>'}</div>
+</div>
+<div class="report-section"><h3>MOT / annual test history</h3>${motHtml}</div>
+<div class="report-section">
 <h3>VTG plating certificate</h3>
 <div class="report-note warn">${escapeHtml(plating)}</div>
-
 <p>
 <a href="https://www.check-mot.service.gov.uk/" target="_blank" rel="noopener noreferrer" class="button">
 View / Download VTG Plating Certificate
 </a>
 </p>
-
-<div style="margin-top:15px">
-<strong>Upload your VTG plating certificate</strong>
-<p class="muted">Choose a PDF, JPG or PNG certificate from your device.</p>
-<input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onchange="saveVtgCertificate(this,'${escapeHtml(regn)}')">
-<div id="vtgUploadStatus" class="muted" style="margin-top:8px"></div>
 </div>
-</div>`<details class="report-extra"><summary>Other DVLA information</summary><pre>${escapeHtml(JSON.stringify(extra,null,2))}</pre></details>`:''}
+${Object.keys(extra).length?`<details class="report-extra"><summary>Other DVLA information</summary><pre>${escapeHtml(JSON.stringify(extra,null,2))}</pre></details>`:''}
 </div>`;
 }
 
@@ -554,66 +552,7 @@ $('dailyChecks').addEventListener('change',()=>{
 $('defectSeverity').addEventListener('change',()=>{
  $('dangerWarning').classList.toggle('hidden',$('defectSeverity').value!=='Dangerous');
 });
-async function saveVtgCertificate(input,registration){
-const file=input.files?.[0];
-const status=document.getElementById('vtgUploadStatus');
-if(!file)return;
-
-if(!['application/pdf','image/jpeg','image/png'].includes(file.type)){
-status.textContent='Please choose a PDF, JPG or PNG file.';
-input.value='';
-return;
-}
-
-if(file.size>15*1024*1024){
-status.textContent='File is too large. Maximum size is 15MB.';
-input.value='';
-return;
-}
-
-try{
-const db=await new Promise((resolve,reject)=>{
-const request=indexedDB.open('HGVCheckUK',1);
-request.onupgradeneeded=()=>{
-const database=request.result;
-if(!database.objectStoreNames.contains('vtgCertificates')){
-database.createObjectStore('vtgCertificates',{keyPath:'registration'});
-}
-};
-request.onsuccess=()=>resolve(request.result);
-request.onerror=()=>reject(request.error);
-});
-
-await new Promise((resolve,reject)=>{
-const transaction=db.transaction('vtgCertificates','readwrite');
-transaction.objectStore('vtgCertificates').put({
-registration:registration.toUpperCase(),
-file:file,
-fileName:file.name,
-savedAt:new Date().toISOString()
-});
-transaction.oncomplete=resolve;
-transaction.onerror=()=>reject(transaction.error);
-});
-
-db.close();
-status.textContent='Certificate saved successfully for '+registration.toUpperCase()+'.';
-
-const url=URL.createObjectURL(file);
-const link=document.createElement('a');
-link.href=url;
-link.download=file.name;
-link.textContent='View / Download saved certificate';
-link.style.display='block';
-link.style.marginTop='8px';
-status.appendChild(link);
-
-}catch(error){
-status.textContent='Could not save the certificate. Please try again.';
-console.error(error);
-}
-}
- $('saveDaily').onclick=()=>{
+$('saveDaily').onclick=()=>{
  const reg=clean($('dailyReg').value);
  const type=$('inspectionType').value;
  const items=type==='Trailer'?trailerChecks:tractorChecks;
