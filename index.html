@@ -367,7 +367,12 @@ const motTests=Array.isArray(d.mot)
 :Array.isArray(d.mot?.tests)
 ?d.mot.tests
 :[];
-const motDate=t=>t.completedDate||t.testDate||t.date||'Date not supplied';
+const motDate=t=>{
+const raw=t.completedDate||t.testDate||t.date;
+if(!raw)return 'Date not supplied';
+const d=new Date(raw);
+return isNaN(d.getTime())?String(raw):d.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'});
+};
 const motHtml=motTests.length
 ?`<div class="report-note good">DVSA test history received: ${motTests.length} test(s).</div>
 ${[...motTests].sort((a,b)=>String(motDate(b)).localeCompare(String(motDate(a)))).map((t,i)=>`
