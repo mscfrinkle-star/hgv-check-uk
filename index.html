@@ -360,8 +360,26 @@ const taxClass=/taxed/i.test(tax)?'good':'';
 const taxDue=v.taxDueDate?`Due ${v.taxDueDate}`:'Due date not supplied';
 const dvsaNotice=d.notices?.find(n=>n.source==='DVSA')?.message;
 const motStatus=v.motStatus||'Not supplied by DVLA';
-const motHtml=d.mot
-?`<div class="report-note good">DVSA test history data received.</div><details class="report-extra"><summary>View DVSA test history</summary><pre>${escapeHtml(JSON.stringify(d.mot,null,2))}</pre></details>`
+const motTests=Array.isArray(d.mot)
+?d.mot
+:Array.isArray(d.mot?.motTests)
+?d.mot.motTests
+:Array.isArray(d.mot?.tests)
+?d.mot.tests
+:[];
+const motDate=t=>t.completedDate||t.testDate||t.date||'Date not supplied';
+const motHtml=motTests.length
+?`<div class="report-note good">DVSA test history received: ${motTests.length} test(s).</div>
+${[...motTests].sort((a,b)=>String(motDate(b)).localeCompare(String(motDate(a)))).map((t,i)=>`
+<div class="report-extra" style="padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px">
+<h4>${i===0?'Latest test':'Previous test'} — ${escapeHtml(String(t.testResult||t.result||'Result not supplied').toUpperCase())}</h4>
+<p><strong>Test date:</strong> ${escapeHtml(String(motDate(t)))}</p>
+<p><strong>Expiry date:</strong> ${escapeHtml(String(t.expiryDate||'Not supplied'))}</p>
+<p><strong>Mileage:</strong> ${escapeHtml(String(t.odometerValue??t.mileage??'Not supplied'))} ${escapeHtml(String(t.odometerUnit||''))}</p>
+${(Array.isArray(t.defects)?t.defects:[]).length
+?`<strong>Advisories / defects</strong><ul>${t.defects.map(x=>`<li>${escapeHtml(String(x.text||x.description||x.type||'Defect recorded'))}</li>`).join('')}</ul>`
+:'<p>No advisories or defects recorded for this test.</p>'}
+</div>`).join('')}`
 :`<div class="report-note warn">${escapeHtml(dvsaNotice||'DVSA test history is not currently available. This does not confirm that the vehicle has no test history.')}</div>`;
 
 const fields=[
