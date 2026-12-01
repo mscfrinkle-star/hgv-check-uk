@@ -445,8 +445,8 @@ async function check(reg,resultId,type){
 const regn=clean(reg);
 const box=$(resultId);
 box.classList.remove('hidden');
-if(!uk.test(regn)){
-box.textContent='Please enter a valid current-style UK registration, for example AB12 CDE. Some older or specialist registrations may not be supported by this prototype.';
+if(!uk.test(regn)&&!/^C\d{6}$/.test(regn)){
+box.textContent='Please enter a valid UK vehicle registration or trailer C number, for example AB12 CDE or C123456.';
 box.className='status warn';
 return;
 }
