@@ -352,7 +352,7 @@ return `<div class="report-field"><small>${escapeHtml(label)}</small><strong>${e
 
 function renderVehicleReport(regn,d){
 const v=d.dvla||{};
-const make=v.make||'Vehicle details';
+const make=v.make||(d.mot?'Trailer test history':'Vehicle details');
 const model=v.model||'';
 const title=[make,model].filter(Boolean).join(' ');
 const tax=v.taxStatus||'Not available';
@@ -459,7 +459,7 @@ headers:{'Content-Type':'application/json'}
 });
 const d=await r.json();
 if(!r.ok)throw Error(d.error||'Lookup failed');
-if(type==='HGV'&&d.dvla){
+if(type==='HGV'&&(d.dvla||d.mot)){
 box.className='';
 box.innerHTML=renderVehicleReport(regn,d);
 }else{
