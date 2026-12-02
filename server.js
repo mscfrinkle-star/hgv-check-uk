@@ -12,6 +12,21 @@ const r2 = new S3Client({
     secretAccessKey: process.env.R2_SECRET_ACCESS_KEY
   }
 });
+app.get("/api/r2-test", async (q, s) => {
+  try {
+    await r2.send(new PutObjectCommand({
+      Bucket: process.env.R2_BUCKET_NAME,
+      Key: "connection-test.txt",
+      Body: "HGV Check UK R2 connection successful",
+      ContentType: "text/plain"
+    }));
+
+    s.json({ok:true, message:"Cloudflare R2 connection successful"});
+  } catch (e) {
+    console.error("R2 test failed:", e);
+    s.status(500).json({ok:false, message:"R2 connection failed"});
+  }
+});
 app.get("/manifest.webmanifest",(q,s)=>s.sendFile(path.join(dir,"manifest.webmanifest")));
 app.get("/sw.js",(q,s)=>s.sendFile(path.join(dir,"sw.js"))); 
 const has=x=>typeof x==="string"&&x.trim();
