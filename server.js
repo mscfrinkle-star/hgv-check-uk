@@ -3,7 +3,13 @@ import dotenv from "dotenv";
 import path from "path";
 import {fileURLToPath} from "url";
 import {S3Client, PutObjectCommand, GetObjectCommand, HeadObjectCommand} from "@aws-sdk/client-s3";
+import {createClient} from "@supabase/supabase-js";
+
 dotenv.config(); const app=express(),dir=path.dirname(fileURLToPath(import.meta.url)); app.use(express.json());app.get("/",(q,s)=>s.sendFile(path.join(dir,"index.html")));
+const supabase = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_SERVICE_ROLE_KEY
+);
 const r2 = new S3Client({
   region: "auto",
   endpoint: process.env.R2_ENDPOINT,
@@ -34,7 +40,8 @@ app.get("/api/health",(q,s)=>s.json({
 ok:true,
 dvlaConfigured:!!has(process.env.DVLA_API_KEY),
 dvsaConfigured:!!(has(process.env.DVSA_CLIENT_ID)&&has(process.env.DVSA_CLIENT_SECRET)&&has(process.env.DVSA_TOKEN_URL)&&has(process.env.DVSA_API_KEY)),
-r2Configured:!!(has(process.env.R2_ACCOUNT_ID)&&has(process.env.R2_ACCESS_KEY_ID)&&has(process.env.R2_SECRET_ACCESS_KEY)&&has(process.env.R2_BUCKET_NAME)&&has(process.env.R2_ENDPOINT))
+r2Configured:!!(has(process.env.R2_ACCOUNT_ID)&&has(process.env.R2_ACCESS_KEY_ID)&&has(process.env.R2_SECRET_ACCESS_KEY)&&has(process.env.R2_BUCKET_NAME)&&has(process.env.R2_ENDPOINT)),
+supabaseConfigured:!!(has(process.env.SUPABASE_URL)&&has(process.env.SUPABASE_SERVICE_ROLE_KEY))
 }));
 const certificateTypes = ["application/pdf", "image/jpeg", "image/png"];
 
