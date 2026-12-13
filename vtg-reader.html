@@ -245,7 +245,7 @@ async function readCertificate() {
       document.getElementById("results").appendChild(output);
     }
 
-    output.textContent = result.text;
+ output.textContent = "Certificate text extracted. Automatic field recognition is our next step.";
 
   } catch (error) {
     alert(error.message);
