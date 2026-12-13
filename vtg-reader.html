@@ -256,7 +256,8 @@ function extractVehicleDetails(text) {
     });
 
     const result = await response.json();
-
+const vehicle = extractVehicleDetails(result.text);
+  
     if (!response.ok) throw new Error(result.error);
 
     document.getElementById("results").hidden = false;
