@@ -6,6 +6,7 @@ import {S3Client, PutObjectCommand, GetObjectCommand, HeadObjectCommand} from "@
 import {createClient} from "@supabase/supabase-js";
 
 dotenv.config(); const app=express(),dir=path.dirname(fileURLToPath(import.meta.url)); app.use(express.json());app.get("/",(q,s)=>s.sendFile(path.join(dir,"index.html")));
+app.get("/vtg-reader.html",(q,s)=>s.sendFile(path.join(dir,"vtg-reader.html")));
 const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_SERVICE_ROLE_KEY
