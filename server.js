@@ -67,7 +67,32 @@ r2Configured:!!(has(process.env.R2_ACCOUNT_ID)&&has(process.env.R2_ACCESS_KEY_ID
 supabaseConfigured:!!(has(process.env.SUPABASE_URL)&&has(process.env.SUPABASE_SERVICE_ROLE_KEY))
 }));
 const certificateTypes = ["application/pdf", "image/jpeg", "image/png"];
+app.post("/api/vtg-reader", express.raw({
+  type: "application/pdf",
+  limit: "15mb"
+}), async (q, s) => {
+  try {
+    if (!q.body || !q.body.length) {
+      return s.status(400).json({
+        error: "Please upload a PDF certificate"
+      });
+    }
 
+    const result = await readVtgPdf(q.body);
+
+    s.json({
+      ok: true,
+      pages: result.pages,
+      text: result.text
+    });
+
+  } catch (e) {
+    console.error("VTG PDF reading failed:", e);
+    s.status(500).json({
+      error: "Could not read this PDF certificate"
+    });
+  }
+});
 app.post("/api/certificates/:registration", express.raw({
   type: certificateTypes,
   limit: "15mb"
