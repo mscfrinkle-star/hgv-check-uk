@@ -188,7 +188,6 @@ function extractVehicleDetails(text) {
     return match ? match[1].trim() : "Not found";
   };
 
-  const axles = [
    const axles = extractAxleWeights(text);
   return {
     registration: find(/Reg\.\/ Ident Mark\s+([A-Z0-9]+)/i),
