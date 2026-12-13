@@ -210,7 +210,24 @@ const examples = [
   document.getElementById("results").hidden = false;
   document.getElementById("results").scrollIntoView({behavior:"smooth"});
 }
-async function readCertificate() {
+function extractVehicleDetails(text) {
+  const clean = text.replace(/\s+/g, " ");
+
+  const find = (pattern) => {
+    const match = clean.match(pattern);
+    return match ? match[1].trim() : "Not found";
+  };
+
+  return {
+    registration: find(/Reg\.\/ Ident Mark\s+([A-Z0-9]+)/i),
+    vin: find(/Vehicle Identification No\.\s+([A-Z0-9]+)/i),
+    manufacturer: find(/Manufacturer\/Model\s+([A-Z0-9 /-]+)/i),
+    serialNumber: find(/Serial No\.\s+([0-9]+)/i),
+    dtpReference: find(/DTp Ref\. No\.\s+([0-9]+)/i),
+    issueDate: find(/Date of Issue\s+(\d{2}\/\d{2}\/\d{4})/i)
+  };
+}
+  async function readCertificate() {
   const fileInput = document.getElementById("certificate");
   const file = fileInput.files[0];
 
