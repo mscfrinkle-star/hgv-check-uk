@@ -164,7 +164,14 @@ const vehicle = extractVehicleDetails(result.text);
       document.getElementById("results").appendChild(output);
     }
 
-    output.textContent = result.text;
+  output.textContent =
+  "VEHICLE DETAILS\n\n" +
+  "Registration: " + vehicle.registration + "\n" +
+  "VIN: " + vehicle.vin + "\n" +
+  "Manufacturer / Model: " + vehicle.manufacturer + "\n" +
+  "Certificate serial: " + vehicle.serialNumber + "\n" +
+  "DTp reference: " + vehicle.dtpReference + "\n" +
+  "Issue date: " + vehicle.issueDate;
 
   } catch (error) {
     alert(error.message);
