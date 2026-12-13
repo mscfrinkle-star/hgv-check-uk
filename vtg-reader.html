@@ -223,6 +223,7 @@ function extractVehicleDetails(text) {
     });
 
     const result = await response.json();
+console.log("PDF extracted text:", result.text);
 const vehicle = extractVehicleDetails(result.text);
   
     if (!response.ok) throw new Error(result.error);
