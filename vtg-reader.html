@@ -210,6 +210,50 @@ const examples = [
   document.getElementById("results").hidden = false;
   document.getElementById("results").scrollIntoView({behavior:"smooth"});
 }
+async function readCertificate() {
+  const fileInput = document.getElementById("certificate");
+  const file = fileInput.files[0];
+
+  if (!file) {
+    alert("Please select a VTG certificate PDF first.");
+    return;
+  }
+
+  const button = document.querySelector("button");
+
+  try {
+    button.disabled = true;
+    button.textContent = "Reading certificate...";
+
+    const response = await fetch("/api/vtg-reader", {
+      method: "POST",
+      headers: {"Content-Type": "application/pdf"},
+      body: file
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) throw new Error(result.error);
+
+    document.getElementById("results").hidden = false;
+
+    let output = document.getElementById("extractedText");
+
+    if (!output) {
+      output = document.createElement("pre");
+      output.id = "extractedText";
+      document.getElementById("results").appendChild(output);
+    }
+
+    output.textContent = result.text;
+
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Read VTG certificate";
+  }
+}
 </script>
 </body>
 </html>
