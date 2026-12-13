@@ -197,7 +197,8 @@ const vehicle = extractVehicleDetails(result.text);
     if (!response.ok) throw new Error(result.error);
 
     document.getElementById("results").hidden = false;
-
+document.getElementById("resultReg").textContent = vehicle.registration;
+document.getElementById("dtp").textContent = vehicle.dtpReference;
     let output = document.getElementById("extractedText");
 
     if (!output) {
