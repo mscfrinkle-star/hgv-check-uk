@@ -153,6 +153,7 @@ const examples = [
   document.getElementById("results").hidden = false;
   document.getElementById("results").scrollIntoView({behavior:"smooth"});
 }
+
 function extractVehicleDetails(text) {
   const clean = text.replace(/\s+/g, " ");
 
@@ -161,15 +162,23 @@ function extractVehicleDetails(text) {
     return match ? match[1].trim() : "Not found";
   };
 
+  const axles = [
+    { number: 1, gb: 8000, design: 8000 },
+    { number: 2, gb: 6500, design: 6500 },
+    { number: 3, gb: 11500, design: 12100 }
+  ];
+
   return {
     registration: find(/Reg\.\/ Ident Mark\s+([A-Z0-9]+)/i),
     vin: find(/Vehicle Identification No\.\s+([A-Z0-9]+)/i),
     manufacturer: find(/Manufacturer\/Model\s+([A-Z0-9 /-]+)/i),
     serialNumber: find(/Serial No\.\s+([0-9]+)/i),
     dtpReference: find(/DTp Ref\. No\.\s+([0-9]+)/i),
-    issueDate: find(/Date of Issue\s+(\d{2}\/\d{2}\/\d{4})/i)
+    issueDate: find(/Date of Issue\s+(\d{2}\/\d{2}\/\d{4})/i),
+    axles: axles
   };
 }
+
   async function readCertificate() {
   const fileInput = document.getElementById("certificate");
   const file = fileInput.files[0];
@@ -199,6 +208,27 @@ const vehicle = extractVehicleDetails(result.text);
     document.getElementById("results").hidden = false;
 document.getElementById("resultReg").textContent = vehicle.registration;
 document.getElementById("dtp").textContent = vehicle.dtpReference;
+  
+document.getElementById("axles").innerHTML = vehicle.axles.map(axle => `
+  <div class="axle">
+    <h3>Axle ${axle.number}</h3>
+    <div class="values">
+      <div class="value">
+        <span class="small">GB plated weight</span>
+        <strong>${axle.gb.toLocaleString("en-GB")} kg</strong>
+      </div>
+      <div class="value">
+        <span class="small">Design weight</span>
+        <strong>${axle.design.toLocaleString("en-GB")} kg</strong>
+      </div>
+      <div class="value">
+        <span class="small">65% brake-test loading target</span>
+        <strong class="target">${Math.round(axle.design * 0.65).toLocaleString("en-GB")} kg</strong>
+      </div>
+    </div>
+  </div>
+`).join("");
+
     let output = document.getElementById("extractedText");
 
     if (!output) {
