@@ -154,6 +154,32 @@ const examples = [
   document.getElementById("results").scrollIntoView({behavior:"smooth"});
 }
 
+function extractAxleWeights(text) {
+  const clean = text.replace(/\s+/g, " ");
+
+  const axles = [];
+
+  for (let number = 1; number <= 10; number++) {
+    const pattern = new RegExp(
+      "Axle\\s*" + number + "\\s+(\\d[\\d,]*)\\s+(?:kg\\s+)?(\\d[\\d,]*)",
+      "i"
+    );
+
+    const match = clean.match(pattern);
+
+    if (!match) continue;
+
+    const gb = Number(match[1].replace(/,/g, ""));
+    const design = Number(match[2].replace(/,/g, ""));
+
+    if (gb > 0 && design > 0) {
+      axles.push({ number, gb, design });
+    }
+  }
+
+  return axles;
+}
+
 function extractVehicleDetails(text) {
   const clean = text.replace(/\s+/g, " ");
 
@@ -163,11 +189,7 @@ function extractVehicleDetails(text) {
   };
 
   const axles = [
-    { number: 1, gb: 8000, design: 8000 },
-    { number: 2, gb: 6500, design: 6500 },
-    { number: 3, gb: 11500, design: 12100 }
-  ];
-
+   const axles = extractAxleWeights(text);
   return {
     registration: find(/Reg\.\/ Ident Mark\s+([A-Z0-9]+)/i),
     vin: find(/Vehicle Identification No\.\s+([A-Z0-9]+)/i),
