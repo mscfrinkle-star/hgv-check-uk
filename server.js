@@ -37,6 +37,27 @@ app.get("/api/r2-test", async (q, s) => {
 });
 app.get("/manifest.webmanifest",(q,s)=>s.sendFile(path.join(dir,"manifest.webmanifest")));
 app.get("/sw.js",(q,s)=>s.sendFile(path.join(dir,"sw.js"))); 
+async function readVtgPdf(pdfBuffer) {
+  const pdf = await getDocument({
+    data: new Uint8Array(pdfBuffer)
+  }).promise;
+
+  let fullText = "";
+
+  for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+    const page = await pdf.getPage(pageNumber);
+    const content = await page.getTextContent();
+
+    fullText += content.items
+      .map(item => item.str)
+      .join(" ") + "\n";
+  }
+
+  return {
+    pages: pdf.numPages,
+    text: fullText
+  };
+}
 const has=x=>typeof x==="string"&&x.trim();
 app.get("/api/health",(q,s)=>s.json({
 ok:true,
