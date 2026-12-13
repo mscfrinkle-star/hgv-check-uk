@@ -154,14 +154,17 @@ const examples = [
   document.getElementById("results").scrollIntoView({behavior:"smooth"});
 }
 
+
 function extractAxleWeights(text) {
   const clean = text.replace(/\s+/g, " ");
-
   const axles = [];
 
   for (let number = 1; number <= 10; number++) {
     const pattern = new RegExp(
-      "Axle\\s*" + number + "\\s+(\\d[\\d,]*)\\s+(?:kg\\s+)?(\\d[\\d,]*)",
+      "Axle\\s+" + number +
+      "\\s+(\\d[\\d,]*)" +
+      "\\s+(\\d[\\d,]*)" +
+      "\\s+(\\d[\\d,]*)",
       "i"
     );
 
@@ -170,15 +173,17 @@ function extractAxleWeights(text) {
     if (!match) continue;
 
     const gb = Number(match[1].replace(/,/g, ""));
-    const design = Number(match[2].replace(/,/g, ""));
+    const eec = Number(match[2].replace(/,/g, ""));
+    const design = Number(match[3].replace(/,/g, ""));
 
     if (gb > 0 && design > 0) {
-      axles.push({ number, gb, design });
+      axles.push({ number, gb, eec, design });
     }
   }
 
   return axles;
 }
+
 
 function extractVehicleDetails(text) {
   const clean = text.replace(/\s+/g, " ");
