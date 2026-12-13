@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VTG Reader UK</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #f1f4f8;
+  color: #172033;
+  font-family: Arial, sans-serif;
+}
+main { max-width: 850px; margin: auto; }
+header {
+  background: #12345a;
+  color: white;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+h1 { margin: 0 0 6px; }
+.subtitle { color: #d5e3f4; }
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px #0000000c;
+}
+label { display: block; font-weight: bold; margin-bottom: 8px; }
+input, select, button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 7px;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+input, select { border: 1px solid #cbd5e1; }
+button {
+  border: 0;
+  background: #1769aa;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+.axle {
+  border: 1px solid #dce3ec;
+  padding: 14px;
+  border-radius: 9px;
+  margin-top: 12px;
+}
+.values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.value {
+  background: #f1f5f9;
+  padding: 12px;
+  border-radius: 8px;
+}
+.value strong { display: block; font-size: 22px; margin-top: 5px; }
+.target { color: #137443; }
+.small { color: #64748b; font-size: 13px; }
+@media(max-width: 500px) {
+  body { padding: 10px; }
+  .values { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>VTG Reader UK</h1>
+<div class="subtitle">Workshop vehicle certificate reader</div>
+</header>
+
+<section class="card">
+<h2>Vehicle certificate</h2>
+<label for="vehicleType">Certificate type</label>
+<select id="vehicleType">
+<option>HGV</option>
+<option>Trailer</option>
+</select>
+<label for="registration">Registration / trailer number</label>
+<input id="registration" placeholder="Enter vehicle registration">
+<label for="certificate">Upload VTG certificate</label>
+<input id="certificate" type="file" accept=".pdf,image/*">
+<p class="small">PDF, JPG and PNG certificates will be supported.</p>
+<button type="button" onclick="showExample()">Preview results screen</button>
+</section>
+
+<div id="results" hidden>
+<section class="card">
+<h2 id="vehicleHeading">Vehicle summary</h2>
+<p><strong>Registration:</strong> <span id="resultReg"></span></p>
+<p><strong>DTp brake code:</strong> <span id="dtp">Awaiting certificate reading</span></p>
+<p class="small">Example information only. Not extracted from a certificate.</p>
+</section>
+
+<section class="card">
+<h2>Axle weights and brake-test loading</h2>
+<div id="axles"></div>
+</section>
+
+<section class="card">
+<h2>Tyre information</h2>
+<p><strong>Tyre size:</strong> Awaiting certificate reading</p>
+<p><strong>Load index:</strong> Awaiting certificate reading</p>
+<p><strong>Speed rating:</strong> Awaiting certificate reading</p>
+</section>
+</div>
+</main>
+
+<script>
+function showExample() {
+  const reg = document.getElementById("registration").value.trim();
+  if (!reg) {
+    alert("Please enter a registration or trailer number first.");
+    return;
+  }
+
+  document.getElementById("resultReg").textContent = reg.toUpperCase();
+  document.getElementById("vehicleHeading").textContent =
+    document.getElementById("vehicleType").value + " summary";
+
+  const examples = [
+    { name: "Axle 1", weight: 8000 },
+    { name: "Axle 2", weight: 11500 },
+    { name: "Axle 3", weight: 8000 }
+  ];
+
+  document.getElementById("axles").innerHTML = examples.map(axle => `
+    <div class="axle">
+      <h3>${axle.name}</h3>
+      <div class="values">
+        <div class="value">
+          <span class="small">Design axle weight</span>
+          <strong>${axle.weight.toLocaleString("en-GB")} kg</strong>
+        </div>
+        <div class="value">
+          <span class="small">65% loading target</span>
+          <strong class="target">${(axle.weight * 0.65).toLocaleString("en-GB")} kg</strong>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("results").hidden = false;
+  document.getElementById("results").scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
