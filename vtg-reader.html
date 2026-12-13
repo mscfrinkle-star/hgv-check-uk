@@ -144,7 +144,7 @@ async function readCertificate() {
     });
 
     const result = await response.json();
-
+const vehicle = extractVehicleDetails(result.text);
     if (!response.ok) {
       throw new Error(result.error || "Certificate reading failed");
     }
@@ -262,7 +262,14 @@ function extractVehicleDetails(text) {
       document.getElementById("results").appendChild(output);
     }
 
- output.textContent = "Certificate text extracted. Automatic field recognition is our next step.";
+output.textContent =
+  "VEHICLE DETAILS\n\n" +
+  "Registration: " + vehicle.registration + "\n" +
+  "VIN: " + vehicle.vin + "\n" +
+  "Manufacturer / Model: " + vehicle.manufacturer + "\n" +
+  "Certificate serial: " + vehicle.serialNumber + "\n" +
+  "DTp reference: " + vehicle.dtpReference + "\n" +
+  "Issue date: " + vehicle.issueDate;
 
   } catch (error) {
     alert(error.message);
