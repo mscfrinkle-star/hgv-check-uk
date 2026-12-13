@@ -128,11 +128,11 @@ function showExample() {
   document.getElementById("vehicleHeading").textContent =
     document.getElementById("vehicleType").value + " summary";
 
-  const examples = [
-    { name: "Axle 1", weight: 8000 },
-    { name: "Axle 2", weight: 11500 },
-    { name: "Axle 3", weight: 8000 }
-  ];
+const examples = [
+  { name: "Axle 1", weight: 8000 },
+  { name: "Axle 2", weight: 6500 },
+  { name: "Axle 3", weight: 12100 }
+];
 
   document.getElementById("axles").innerHTML = examples.map(axle => `
     <div class="axle">
