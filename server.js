@@ -4,6 +4,7 @@ import path from "path";
 import {fileURLToPath} from "url";
 import {S3Client, PutObjectCommand, GetObjectCommand, HeadObjectCommand} from "@aws-sdk/client-s3";
 import {createClient} from "@supabase/supabase-js";
+import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 
 dotenv.config(); const app=express(),dir=path.dirname(fileURLToPath(import.meta.url)); app.use(express.json());app.get("/",(q,s)=>s.sendFile(path.join(dir,"index.html")));
 app.get("/vtg-reader.html",(q,s)=>s.sendFile(path.join(dir,"vtg-reader.html")));
