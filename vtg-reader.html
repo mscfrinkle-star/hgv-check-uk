@@ -91,7 +91,7 @@ button {
 <label for="certificate">Upload VTG certificate</label>
 <input id="certificate" type="file" accept=".pdf,image/*">
 <p class="small">PDF, JPG and PNG certificates will be supported.</p>
-<button type="button" onclick="showExample()">Preview results screen</button>
+<button type="button" onclick="readCertificate()">Read VTG certificate</button>
 </section>
 
 <div id="results" hidden>
@@ -115,7 +115,64 @@ button {
 </section>
 </div>
 </main>
+async function readCertificate() {
+  const fileInput = document.getElementById("certificate");
+  const file = fileInput.files[0];
 
+  if (!file) {
+    alert("Please select a VTG certificate PDF first.");
+    return;
+  }
+
+  if (file.type !== "application/pdf") {
+    alert("Please upload a PDF certificate.");
+    return;
+  }
+
+  const button = document.querySelector("button");
+
+  try {
+    button.disabled = true;
+    button.textContent = "Reading certificate...";
+
+    const response = await fetch("/api/vtg-reader", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/pdf"
+      },
+      body: file
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Certificate reading failed");
+    }
+
+    document.getElementById("results").hidden = false;
+
+    let output = document.getElementById("extractedText");
+
+    if (!output) {
+      output = document.createElement("pre");
+      output.id = "extractedText";
+      output.style.whiteSpace = "pre-wrap";
+      output.style.overflowWrap = "anywhere";
+      output.style.background = "#f1f5f9";
+      output.style.padding = "15px";
+      output.style.borderRadius = "8px";
+      document.getElementById("results").appendChild(output);
+    }
+
+    output.textContent = result.text;
+
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Read VTG certificate";
+  }
+}
 <script>
 function showExample() {
   const reg = document.getElementById("registration").value.trim();
