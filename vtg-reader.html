@@ -574,22 +574,7 @@ document.getElementById("tyreDetails").innerHTML = vehicle.tyres.length
       </div>
     `).join("")
   : "<p>Tyre details not shown on certificate.</p>";
-    let output = document.getElementById("extractedText");
-
-    if (!output) {
-      output = document.createElement("pre");
-      output.id = "extractedText";
-      document.getElementById("results").appendChild(output);
-    }
-
-output.textContent =
-  "VEHICLE DETAILS\n\n" +
-  "Registration: " + vehicle.registration + "\n" +
-  "VIN: " + vehicle.vin + "\n" +
-  "Manufacturer / Model: " + vehicle.manufacturer + "\n" +
-  "Certificate serial: " + vehicle.serialNumber + "\n" +
-  "DTp reference: " + vehicle.dtpReference + "\n" +
-  "Issue date: " + vehicle.issueDate;
+   
 
   } catch (error) {
     alert(error.message);
