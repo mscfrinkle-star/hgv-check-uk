@@ -80,6 +80,16 @@ button {
 </header>
 
 <section class="card">
+  <h2>Vehicle registration lookup</h2>
+  <label for="lookupReg">HGV registration or trailer C number</label>
+  <input id="lookupReg" placeholder="Enter registration">
+  <button type="button" onclick="lookupVehicle()">
+    Look up vehicle
+  </button>
+  <div id="lookupResults"></div>
+</section>
+
+<section class="card">
 <h2>Vehicle certificate</h2>
 <label for="vehicleType">Certificate type</label>
 <select id="vehicleType">
@@ -280,6 +290,39 @@ output.textContent =
     button.textContent = "Read VTG certificate";
   }
 }
+
+async function lookupVehicle() {
+  const reg = document.getElementById("lookupReg").value
+    .trim().toUpperCase().replace(/\s/g, "");
+
+  const results = document.getElementById("lookupResults");
+
+  if (!reg) {
+    results.textContent = "Please enter a registration or trailer number.";
+    return;
+  }
+
+  results.textContent = "Looking up vehicle...";
+
+  try {
+    const response = await fetch(
+      "/api/vehicle/" + encodeURIComponent(reg),
+      { method: "POST" }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Vehicle lookup failed");
+    }
+
+    results.textContent = JSON.stringify(data, null, 2);
+
+  } catch (error) {
+    results.textContent = error.message;
+  }
+}
+
 </script>
 </body>
 </html>
