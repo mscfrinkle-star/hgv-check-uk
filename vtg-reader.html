@@ -383,7 +383,7 @@ button:disabled {
 <h2 id="vehicleHeading">Vehicle summary</h2>
 <p><strong>Registration:</strong> <span id="resultReg"></span></p>
 <p><strong>DTp reference::</strong> <span id="dtp">Awaiting certificate reading</span></p>
-
+<div id="certificateDetails"></div>
 </section>
 
 <section class="card">
@@ -519,7 +519,15 @@ const vehicle = extractVehicleDetails(result.text);
     document.getElementById("results").hidden = false;
 document.getElementById("resultReg").textContent = vehicle.registration;
 document.getElementById("dtp").textContent = vehicle.dtpReference;
-  
+document.getElementById("vehicleHeading").textContent =
+  vehicle.manufacturer || "Vehicle summary";
+
+document.getElementById("certificateDetails").innerHTML = `
+  <p><strong>VIN:</strong> ${vehicle.vin}</p>
+  <p><strong>Manufacturer / Model:</strong> ${vehicle.manufacturer}</p>
+  <p><strong>Certificate serial:</strong> ${vehicle.serialNumber}</p>
+  <p><strong>Issue date:</strong> ${vehicle.issueDate}</p>
+`;  
 document.getElementById("axles").innerHTML = vehicle.axles.map(axle => `
   <div class="axle">
     <h3>Axle ${axle.number}</h3>
