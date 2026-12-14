@@ -325,7 +325,12 @@ button:disabled {
 </select>
 <label for="registration">Registration / trailer number</label>
 <input id="registration" placeholder="Enter vehicle registration">
-<label for="certificate">Upload VTG certificate</label>
+<button
+  type="button"
+  onclick="window.open('https://www.gov.uk/guidance/download-your-hgv-or-trailer-plating-certificate-and-ministry-plate', '_blank', 'noopener,noreferrer')">
+  Get VTG certificate from DVSA
+</button>
+  <label for="certificate">Upload VTG certificate</label>
 <input id="certificate" type="file" accept=".pdf,image/*">
 <p class="small">PDF, JPG and PNG certificates will be supported.</p>
 <button type="button" onclick="readCertificate()">Read VTG certificate</button>
