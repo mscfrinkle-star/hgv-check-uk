@@ -316,7 +316,37 @@ async function lookupVehicle() {
       throw new Error(data.error || "Vehicle lookup failed");
     }
 
-    results.textContent = JSON.stringify(data, null, 2);
+ results.innerHTML = `
+  <div class="card">
+    <h3>${data.mot?.make || data.dvla?.make || "Vehicle"} ${data.mot?.model || ""}</h3>
+    <p><strong>Registration:</strong> ${data.registration}</p>
+    <p><strong>Tax status:</strong> ${data.dvla?.taxStatus || "Not available"}</p>
+    <p><strong>Tax due:</strong> ${data.dvla?.taxDueDate || "Not available"}</p>
+    <p><strong>Year:</strong> ${data.dvla?.yearOfManufacture || "Not available"}</p>
+    <p><strong>Fuel:</strong> ${data.dvla?.fuelType || "Not available"}</p>
+    <p><strong>Colour:</strong> ${data.dvla?.colour || "Not available"}</p>
+    <p><strong>Revenue weight:</strong> ${data.dvla?.revenueWeight ? data.dvla.revenueWeight.toLocaleString() + " kg" : "Not available"}</p>
+    <p><strong>Euro status:</strong> ${data.dvla?.euroStatus || "Not available"}</p>
+  </div>
+
+  <div class="card">
+    <h3>MOT history</h3>
+    ${
+      data.mot?.motTests?.length
+        ? data.mot.motTests.map(test => `
+          <div>
+            <hr>
+            <p><strong>Result:</strong> ${test.testResult || "Not available"}</p>
+            <p><strong>Test date:</strong> ${test.completedDate ? new Date(test.completedDate).toLocaleDateString("en-GB") : "Not available"}</p>
+            <p><strong>Expiry date:</strong> ${test.expiryDate || "Not available"}</p>
+            <p><strong>Mileage:</strong> ${test.odometerValue ? Number(test.odometerValue).toLocaleString() + " " + (test.odometerUnit || "") : "Not available"}</p>
+            <p><strong>Test station:</strong> ${test.location || "Not available"}</p>
+          </div>
+        `).join("")
+        : "<p>No MOT test history returned.</p>"
+    }
+  </div>
+`;
 
   } catch (error) {
     results.textContent = error.message;
