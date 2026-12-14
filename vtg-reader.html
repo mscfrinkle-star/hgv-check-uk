@@ -7,6 +7,293 @@
 <title>VTG Reader UK</title>
 <style>
 
+:root {
+  --navy: #10243a;
+  --navy-light: #193650;
+  --blue: #2474d2;
+  --blue-hover: #195eaf;
+  --background: #f2f5f9;
+  --white: #ffffff;
+  --text: #172b40;
+  --muted: #687b90;
+  --border: #e0e7ef;
+  --green: #16845b;
+  --shadow: 0 5px 20px rgba(16, 36, 58, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+main {
+  width: min(100% - 40px, 1050px);
+  margin: 0 auto;
+  padding: 36px 0 60px;
+}
+
+header {
+  background: linear-gradient(135deg, #10243a, #204765);
+  color: white;
+  padding: 30px 34px;
+  border-radius: 16px;
+  margin-bottom: 26px;
+  box-shadow: var(--shadow);
+}
+
+header h1 {
+  font-size: 30px;
+  letter-spacing: -0.8px;
+  margin: 0;
+  font-weight: 750;
+}
+
+header .subtitle {
+  color: #c5d6e5;
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 26px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  font-size: 19px;
+  letter-spacing: -0.3px;
+  margin: 0 0 20px;
+  color: var(--navy);
+}
+
+.card h3 {
+  font-size: 17px;
+  color: var(--navy);
+  margin: 0 0 14px;
+}
+
+.subtitle {
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  font-weight: 650;
+  font-size: 13px;
+  color: var(--text);
+  margin: 16px 0 7px;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #cbd6e2;
+  border-radius: 8px;
+  background: white;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(36, 116, 210, 0.13);
+}
+
+input[type="file"] {
+  padding: 9px;
+  background: #f8fafc;
+}
+
+button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 46px;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--blue);
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: var(--blue-hover);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.lookup-card {
+  border-top: 4px solid var(--blue);
+}
+
+.lookup-card .subtitle {
+  margin-top: -12px;
+  margin-bottom: 18px;
+}
+
+.lookup-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.lookup-controls input {
+  min-width: 0;
+}
+
+#lookupResults {
+  margin-top: 22px;
+}
+
+#lookupResults .card {
+  background: #f8fafc;
+  box-shadow: none;
+  margin: 14px 0;
+  padding: 22px;
+}
+
+#lookupResults .card p {
+  margin: 8px 0;
+}
+
+#lookupResults hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 17px 0;
+}
+
+#results {
+  margin-top: 26px;
+}
+
+#results .card {
+  margin-bottom: 18px;
+}
+
+#results p {
+  margin: 10px 0;
+}
+
+.axle {
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin: 14px 0;
+}
+
+.axle h3 {
+  margin-bottom: 12px;
+}
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.value {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px;
+}
+
+.value .small,
+.small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.value strong {
+  display: block;
+  font-size: 19px;
+  color: var(--navy);
+  margin-top: 4px;
+}
+
+.value strong.target {
+  color: var(--green);
+}
+
+#extractedText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 650px) {
+  main {
+    width: min(100% - 24px, 1050px);
+    padding-top: 16px;
+  }
+
+  header {
+    padding: 24px 20px;
+    border-radius: 12px;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+
+  .card {
+    padding: 19px;
+  }
+
+  .lookup-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .lookup-controls button {
+    width: 100%;
+  }
+
+  .values {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 </head>
 <body>
