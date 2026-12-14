@@ -473,6 +473,7 @@ function extractAxleWeights(text) {
 
 
 function extractVehicleDetails(text) {
+  const clean = text.replace(/\s+/g, " ");
   const tyrePattern = /Axle\s+(\d+)\s+[\d,]+\s+[\d,]+\s+[\d,]+\s+(\d{3}\/\d{2}(?:\.\d+)?[- ]\d{2}(?:\.\d+)?)\s+(\d{2,3})\s+([SD])/gi;
 
 const tyres = [];
@@ -486,7 +487,7 @@ while ((tyreMatch = tyrePattern.exec(clean)) !== null) {
     wheelConfiguration: tyreMatch[4] === "S" ? "Single" : "Dual"
   });
 }
-  const clean = text.replace(/\s+/g, " ");
+ 
 
   const find = (pattern) => {
     const match = clean.match(pattern);
