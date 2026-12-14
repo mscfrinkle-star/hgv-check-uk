@@ -293,7 +293,49 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+.mot-entry {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 14px 0;
+}
 
+.mot-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.mot-status {
+  display: inline-block;
+  padding: 5px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.mot-pass {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.mot-fail {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.mot-unknown {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.mot-entry p {
+  margin: 6px 0;
+}
 </style>
 </head>
 <body>
@@ -561,23 +603,35 @@ async function lookupVehicle() {
     <p><strong>Euro status:</strong> ${data.dvla?.euroStatus || "Not available"}</p>
   </div>
 
-  <div class="card">
-    <h3>MOT history</h3>
-    ${
-      data.mot?.motTests?.length
-        ? data.mot.motTests.map(test => `
-          <div>
-            <hr>
-            <p><strong>Result:</strong> ${test.testResult || "Not available"}</p>
-            <p><strong>Test date:</strong> ${test.completedDate ? new Date(test.completedDate).toLocaleDateString("en-GB") : "Not available"}</p>
-            <p><strong>Expiry date:</strong> ${test.expiryDate || "Not available"}</p>
-            <p><strong>Mileage:</strong> ${test.odometerValue ? Number(test.odometerValue).toLocaleString() + " " + (test.odometerUnit || "") : "Not available"}</p>
-            <p><strong>Test station:</strong> ${test.location || "Not available"}</p>
-          </div>
-        `).join("")
-        : "<p>No MOT test history returned.</p>"
-    }
-  </div>
+<div class="card">
+  <h3>MOT history</h3>
+  ${
+    data.mot?.motTests?.length
+      ? data.mot.motTests.map(test => {
+          const status = (test.testResult || "").toUpperCase();
+          const statusClass = status === "PASS"
+            ? "mot-pass"
+            : status === "FAIL"
+              ? "mot-fail"
+              : "mot-unknown";
+
+          return `
+            <div class="mot-entry">
+              <div class="mot-entry-header">
+                <strong>${test.completedDate ? new Date(test.completedDate).toLocaleDateString("en-GB") : "Date unavailable"}</strong>
+                <span class="mot-status ${statusClass}">
+                  ${status || "UNKNOWN"}
+                </span>
+              </div>
+              <p><strong>Expiry date:</strong> ${test.expiryDate || "Not available"}</p>
+              <p><strong>Mileage:</strong> ${test.odometerValue ? Number(test.odometerValue).toLocaleString("en-GB") + " " + (test.odometerUnit || "") : "Not available"}</p>
+              <p><strong>Test station:</strong> ${test.location || "Not available"}</p>
+            </div>
+          `;
+        }).join("")
+      : "<p>No MOT test history returned.</p>"
+  }
+</div>
 `;
 
   } catch (error) {
