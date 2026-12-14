@@ -79,16 +79,19 @@ button {
 <div class="subtitle">Workshop vehicle certificate reader</div>
 </header>
 
-<section class="card">
+<section class="card lookup-card">
   <h2>Vehicle registration lookup</h2>
+  <p class="subtitle">Check vehicle details, tax status and MOT history.</p>
+
   <label for="lookupReg">HGV registration or trailer C number</label>
-  <input id="lookupReg" placeholder="Enter registration">
-  <button type="button" onclick="lookupVehicle()">
-    Look up vehicle
-  </button>
+
+  <div class="lookup-controls">
+    <input id="lookupReg" placeholder="e.g. DK74 UXS">
+    <button type="button" onclick="lookupVehicle()">Look up vehicle</button>
+  </div>
+
   <div id="lookupResults"></div>
 </section>
-
 <section class="card">
 <h2>Vehicle certificate</h2>
 <label for="vehicleType">Certificate type</label>
