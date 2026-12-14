@@ -393,6 +393,9 @@ button:disabled {
 
 <section class="card">
 <h2>Tyre information</h2>
+  <div id="tyreDetails">
+  <p>Awaiting certificate reading</p>
+</div>
 <p><strong>Tyre size:</strong> Awaiting certificate reading</p>
 <p><strong>Load index:</strong> Awaiting certificate reading</p>
 <p><strong>Speed rating:</strong> Awaiting certificate reading</p>
@@ -470,6 +473,19 @@ function extractAxleWeights(text) {
 
 
 function extractVehicleDetails(text) {
+  const tyrePattern = /Axle\s+(\d+)\s+[\d,]+\s+[\d,]+\s+[\d,]+\s+(\d{3}\/\d{2}(?:\.\d+)?[- ]\d{2}(?:\.\d+)?)\s+(\d{2,3})\s+([SD])/gi;
+
+const tyres = [];
+let tyreMatch;
+
+while ((tyreMatch = tyrePattern.exec(clean)) !== null) {
+  tyres.push({
+    axle: Number(tyreMatch[1]),
+    size: tyreMatch[2],
+    loadIndex: tyreMatch[3],
+    wheelConfiguration: tyreMatch[4] === "S" ? "Single" : "Dual"
+  });
+}
   const clean = text.replace(/\s+/g, " ");
 
   const find = (pattern) => {
@@ -485,7 +501,8 @@ function extractVehicleDetails(text) {
     serialNumber: find(/Serial No\.\s+([0-9]+)/i),
     dtpReference: find(/DTp Ref\. No\.\s+([0-9]+)/i),
     issueDate: find(/Date of Issue\s+(\d{2}\/\d{2}\/\d{4})/i),
-    axles: axles
+ axles: axles,
+tyres: tyres
   };
 }
 
@@ -547,7 +564,17 @@ document.getElementById("axles").innerHTML = vehicle.axles.map(axle => `
     </div>
   </div>
 `).join("");
-
+document.getElementById("tyreDetails").innerHTML = vehicle.tyres.length
+  ? vehicle.tyres.map(tyre => `
+      <div class="axle">
+        <h3>Axle ${tyre.axle}</h3>
+        <p><strong>Tyre size:</strong> ${tyre.size}</p>
+        <p><strong>Load index:</strong> ${tyre.loadIndex}</p>
+        <p><strong>Wheel configuration:</strong> ${tyre.wheelConfiguration}</p>
+        <p><strong>Speed rating:</strong> Not shown on certificate</p>
+      </div>
+    `).join("")
+  : "<p>Tyre details not shown on certificate.</p>";
     let output = document.getElementById("extractedText");
 
     if (!output) {
